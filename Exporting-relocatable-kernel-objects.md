@@ -36,6 +36,8 @@ There are some important things to know about which highly affect the output:
   If a function is incorrectly assumed as a library stub you can add `IMPLEMTANTION` tag to it to override this check
   - The current check just looks for `jr ra / nop` instruction and assumes such function is a library stub.
   - To add the tag use `Window` -> `Function Tags` panel.
+- To exclude function from processing add `IGNORED` tag, this can be useful for unused, imported functions. Use with caution
+  as this can lead to errors about missing functions if the tag is added to a function which is actually referenced in some way.
 
 To export module select `File` -> `Export program...` and chose `Relocatable PSP kernel object` format. In options,
 you can specify name regex for global data symbols. The default regex will match symbols starting with the `g_` prefix.
