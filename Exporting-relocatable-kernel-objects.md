@@ -63,7 +63,7 @@ The exporter will produce log messages which will be helpful for debugging. Here
 - `Could not find instruction for JAL relocation at address XXXX, is the code disassembled there?`
     - There is some not fully disassembled code in the module, disassemble code at specified addresses (and preferably create
       missing functions). 
-- `No symbol for address XXXX. Relocation type X, relocation at address XXXX`
+- `No symbol at address XXXX. Relocation type X, relocation at address XXXX`
   - No symbol defined at the specified address. To fix simply define the data type or function. Note that:
     - You can ignore this warning if you know the symbol should remain as local.
     - Ghidra doesn't always create symbols for discovered references, sometimes to fix this it's enough to give
