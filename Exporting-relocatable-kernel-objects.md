@@ -38,6 +38,8 @@ There are some important things to know about which highly affect the output:
   - To add the tag use `Window` -> `Function Tags` panel.
 - To exclude function from processing add `IGNORED` tag, this can be useful for unused, imported functions. Use with caution
   as this can lead to errors about missing functions if the tag is added to a function which is actually referenced in some way.
+- Functions using imported variables from other modules currently can't be handled. They will be exported but will crash if 
+  called during runtime.
 
 To export module select `File` -> `Export program...` and chose `Relocatable PSP kernel object` format. In options,
 you can specify name regex for global data symbols. The default regex will match symbols starting with the `g_` prefix.
@@ -78,6 +80,10 @@ The exporter will produce log messages which will be helpful for debugging. Here
   - Target function of the `jal` at specified address is not defined, to fix define the target function.
 - `Symbol XXXX occurs multiple times in the symbol table`
   - There are duplicate symbols in the export, rename duplicates to avoid issues.
+- `Not resolving symbols for R_MIPS_26 relocation at address XXXX`
+  - Either: the module is using imported variables, those can't be currently handled as described above,
+    or if this relocation refers to a local symbol you can ignore this warning. If the symbol should be global then this is unhandled case,
+    please report it.
 - Any of those could be unhandled edge case in the exporter, please report it.
   - `There are unaccounted HI relocations at addresses XXXX`
   - `HI relocations at addresses XXXX resolved to multiple addresses`
